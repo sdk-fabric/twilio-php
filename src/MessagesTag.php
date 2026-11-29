@@ -65,7 +65,7 @@ class MessagesTag extends TagAbstract
     }
 
     /**
-     * Deletes a Message resource from your account. Pass the Message SID with the `.json` suffix.
+     * Deletes a Message resource from your account.
      *
      * @param string $accountSid
      * @param string $sid
@@ -75,7 +75,7 @@ class MessagesTag extends TagAbstract
      */
     public function delete(string $accountSid, string $sid): void
     {
-        $url = $this->parser->url('/Accounts/:accountSid/Messages/:sid', [
+        $url = $this->parser->url('/Accounts/:accountSid/Messages/:sid.json', [
             'accountSid' => $accountSid,
             'sid' => $sid,
         ]);
@@ -111,7 +111,7 @@ class MessagesTag extends TagAbstract
     }
 
     /**
-     * Fetch a specific Message. Pass the Message SID with the `.json` suffix, e.g. `SMxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.json`.
+     * Fetch a specific Message.
      *
      * @param string $accountSid
      * @param string $sid
@@ -121,7 +121,7 @@ class MessagesTag extends TagAbstract
      */
     public function get(string $accountSid, string $sid): Message
     {
-        $url = $this->parser->url('/Accounts/:accountSid/Messages/:sid', [
+        $url = $this->parser->url('/Accounts/:accountSid/Messages/:sid.json', [
             'accountSid' => $accountSid,
             'sid' => $sid,
         ]);
@@ -219,7 +219,7 @@ class MessagesTag extends TagAbstract
     }
 
     /**
-     * Update a Message resource (used to redact Message `body` text and to cancel not-yet-sent messages). Pass the Message SID with the `.json` suffix. Form fields (application/x-www-form-urlencoded): Body (the new body; set to an empty string to redact the text content), Status (`canceled` to cancel a scheduled message).
+     * Update a Message resource (used to redact Message `body` text and to cancel not-yet-sent messages). Form fields (application/x-www-form-urlencoded): Body (the new body; set to an empty string to redact the text content), Status (`canceled` to cancel a scheduled message).
      *
      * @param string $accountSid
      * @param string $sid
@@ -230,7 +230,7 @@ class MessagesTag extends TagAbstract
      */
     public function update(string $accountSid, string $sid, array $payload): Message
     {
-        $url = $this->parser->url('/Accounts/:accountSid/Messages/:sid', [
+        $url = $this->parser->url('/Accounts/:accountSid/Messages/:sid.json', [
             'accountSid' => $accountSid,
             'sid' => $sid,
         ]);

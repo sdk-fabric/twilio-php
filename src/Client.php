@@ -38,7 +38,7 @@ class Client extends ClientAbstract
     public static function build(string $userName, string $password): self
     {
         return new self('https://api.twilio.com/2010-04-01', new Credentials\HttpBasic($userName, $password));
-    }}
+    }
 
     public static function buildAnonymous(): self
     {

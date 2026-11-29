@@ -15,7 +15,7 @@ use Sdkgen\Client\TagAbstract;
 class MediaTag extends TagAbstract
 {
     /**
-     * Delete the Media resource. Pass the Media SID with the `.json` suffix.
+     * Delete the Media resource.
      *
      * @param string $accountSid
      * @param string $messageSid
@@ -26,7 +26,7 @@ class MediaTag extends TagAbstract
      */
     public function delete(string $accountSid, string $messageSid, string $sid): void
     {
-        $url = $this->parser->url('/Accounts/:accountSid/Messages/:messageSid/Media/:sid', [
+        $url = $this->parser->url('/Accounts/:accountSid/Messages/:messageSid/Media/:sid.json', [
             'accountSid' => $accountSid,
             'messageSid' => $messageSid,
             'sid' => $sid,
@@ -63,7 +63,7 @@ class MediaTag extends TagAbstract
     }
 
     /**
-     * Fetch a single Media resource associated with a specific Message resource. Pass the Media SID with the `.json` suffix, e.g. `MExxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.json`.
+     * Fetch a single Media resource associated with a specific Message resource.
      *
      * @param string $accountSid
      * @param string $messageSid
@@ -74,7 +74,7 @@ class MediaTag extends TagAbstract
      */
     public function get(string $accountSid, string $messageSid, string $sid): Media
     {
-        $url = $this->parser->url('/Accounts/:accountSid/Messages/:messageSid/Media/:sid', [
+        $url = $this->parser->url('/Accounts/:accountSid/Messages/:messageSid/Media/:sid.json', [
             'accountSid' => $accountSid,
             'messageSid' => $messageSid,
             'sid' => $sid,
