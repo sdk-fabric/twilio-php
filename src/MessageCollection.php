@@ -15,47 +15,60 @@ class MessageCollection implements \JsonSerializable, \PSX\Record\RecordableInte
 {
     #[Description('The index of the last item on the current page.')]
     protected ?int $end = null;
+
     #[Key('first_page_uri')]
     #[Description('The URI of the first page of results, relative to `https://api.twilio.com`.')]
     protected ?string $firstPageUri = null;
+
     /**
      * @var array<Message>|null
      */
     #[Description('The Message resources on this page.')]
     protected ?array $messages = null;
+
     #[Key('next_page_uri')]
     #[Description('The URI of the next page of results, or null if there is no next page.')]
     #[Nullable(true)]
     protected ?string $nextPageUri = null;
+
     #[Description('The current page index.')]
     protected ?int $page = null;
+
     #[Key('page_size')]
     #[Description('The number of items per page.')]
     protected ?int $pageSize = null;
+
     #[Key('previous_page_uri')]
     #[Description('The URI of the previous page of results, or null if there is no previous page.')]
     #[Nullable(true)]
     protected ?string $previousPageUri = null;
+
     #[Description('The index of the first item on the current page.')]
     protected ?int $start = null;
+
     #[Description('The URI of the current page, relative to `https://api.twilio.com`.')]
     protected ?string $uri = null;
+
     public function setEnd(?int $end): void
     {
         $this->end = $end;
     }
+
     public function getEnd(): ?int
     {
         return $this->end;
     }
+
     public function setFirstPageUri(?string $firstPageUri): void
     {
         $this->firstPageUri = $firstPageUri;
     }
+
     public function getFirstPageUri(): ?string
     {
         return $this->firstPageUri;
     }
+
     /**
      * @param array<Message>|null $messages
      */
@@ -63,6 +76,7 @@ class MessageCollection implements \JsonSerializable, \PSX\Record\RecordableInte
     {
         $this->messages = $messages;
     }
+
     /**
      * @return array<Message>|null
      */
@@ -70,54 +84,67 @@ class MessageCollection implements \JsonSerializable, \PSX\Record\RecordableInte
     {
         return $this->messages;
     }
+
     public function setNextPageUri(?string $nextPageUri): void
     {
         $this->nextPageUri = $nextPageUri;
     }
+
     public function getNextPageUri(): ?string
     {
         return $this->nextPageUri;
     }
+
     public function setPage(?int $page): void
     {
         $this->page = $page;
     }
+
     public function getPage(): ?int
     {
         return $this->page;
     }
+
     public function setPageSize(?int $pageSize): void
     {
         $this->pageSize = $pageSize;
     }
+
     public function getPageSize(): ?int
     {
         return $this->pageSize;
     }
+
     public function setPreviousPageUri(?string $previousPageUri): void
     {
         $this->previousPageUri = $previousPageUri;
     }
+
     public function getPreviousPageUri(): ?string
     {
         return $this->previousPageUri;
     }
+
     public function setStart(?int $start): void
     {
         $this->start = $start;
     }
+
     public function getStart(): ?int
     {
         return $this->start;
     }
+
     public function setUri(?string $uri): void
     {
         $this->uri = $uri;
     }
+
     public function getUri(): ?string
     {
         return $this->uri;
     }
+
     /**
      * @return \PSX\Record\RecordInterface<mixed>
      */
@@ -136,6 +163,7 @@ class MessageCollection implements \JsonSerializable, \PSX\Record\RecordableInte
         $record->put('uri', $this->uri);
         return $record;
     }
+
     public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();

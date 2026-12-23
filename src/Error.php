@@ -14,45 +14,57 @@ class Error implements \JsonSerializable, \PSX\Record\RecordableInterface
 {
     #[Description('A Twilio-specific error code to help you identify the problem (see https://www.twilio.com/docs/api/errors).')]
     protected ?int $code = null;
+
     #[Description('A detailed description of the exception.')]
     protected ?string $message = null;
+
     #[Key('more_info')]
     #[Description('A URL to Twilio documentation for the error code.')]
     protected ?string $moreInfo = null;
+
     #[Description('The HTTP status code for the exception.')]
     protected ?int $status = null;
+
     public function setCode(?int $code): void
     {
         $this->code = $code;
     }
+
     public function getCode(): ?int
     {
         return $this->code;
     }
+
     public function setMessage(?string $message): void
     {
         $this->message = $message;
     }
+
     public function getMessage(): ?string
     {
         return $this->message;
     }
+
     public function setMoreInfo(?string $moreInfo): void
     {
         $this->moreInfo = $moreInfo;
     }
+
     public function getMoreInfo(): ?string
     {
         return $this->moreInfo;
     }
+
     public function setStatus(?int $status): void
     {
         $this->status = $status;
     }
+
     public function getStatus(): ?int
     {
         return $this->status;
     }
+
     /**
      * @return \PSX\Record\RecordInterface<mixed>
      */
@@ -66,6 +78,7 @@ class Error implements \JsonSerializable, \PSX\Record\RecordableInterface
         $record->put('status', $this->status);
         return $record;
     }
+
     public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();

@@ -17,84 +17,105 @@ class Media implements \JsonSerializable, \PSX\Record\RecordableInterface
     #[Description('The SID of the Account associated with this Media resource.')]
     #[Nullable(true)]
     protected ?string $accountSid = null;
+
     #[Key('content_type')]
     #[Description('The default MIME type of the media, for example `image/jpeg`, `image/png`, or `image/gif`.')]
     #[Nullable(true)]
     protected ?string $contentType = null;
+
     #[Key('date_created')]
     #[Description('The date and time in GMT when this Media resource was created, specified in RFC 2822 format.')]
     #[Nullable(true)]
     protected ?string $dateCreated = null;
+
     #[Key('date_updated')]
     #[Description('The date and time in GMT when this Media resource was last updated, specified in RFC 2822 format.')]
     #[Nullable(true)]
     protected ?string $dateUpdated = null;
+
     #[Key('parent_sid')]
     #[Description('The SID of the Message resource that is associated with this Media resource.')]
     #[Nullable(true)]
     protected ?string $parentSid = null;
+
     #[Description('The unique string that identifies this Media resource.')]
     #[Nullable(true)]
     protected ?string $sid = null;
+
     #[Description('The URI of this Media resource, relative to `https://api.twilio.com`.')]
     #[Nullable(true)]
     protected ?string $uri = null;
+
     public function setAccountSid(?string $accountSid): void
     {
         $this->accountSid = $accountSid;
     }
+
     public function getAccountSid(): ?string
     {
         return $this->accountSid;
     }
+
     public function setContentType(?string $contentType): void
     {
         $this->contentType = $contentType;
     }
+
     public function getContentType(): ?string
     {
         return $this->contentType;
     }
+
     public function setDateCreated(?string $dateCreated): void
     {
         $this->dateCreated = $dateCreated;
     }
+
     public function getDateCreated(): ?string
     {
         return $this->dateCreated;
     }
+
     public function setDateUpdated(?string $dateUpdated): void
     {
         $this->dateUpdated = $dateUpdated;
     }
+
     public function getDateUpdated(): ?string
     {
         return $this->dateUpdated;
     }
+
     public function setParentSid(?string $parentSid): void
     {
         $this->parentSid = $parentSid;
     }
+
     public function getParentSid(): ?string
     {
         return $this->parentSid;
     }
+
     public function setSid(?string $sid): void
     {
         $this->sid = $sid;
     }
+
     public function getSid(): ?string
     {
         return $this->sid;
     }
+
     public function setUri(?string $uri): void
     {
         $this->uri = $uri;
     }
+
     public function getUri(): ?string
     {
         return $this->uri;
     }
+
     /**
      * @return \PSX\Record\RecordInterface<mixed>
      */
@@ -111,6 +132,7 @@ class Media implements \JsonSerializable, \PSX\Record\RecordableInterface
         $record->put('uri', $this->uri);
         return $record;
     }
+
     public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();
